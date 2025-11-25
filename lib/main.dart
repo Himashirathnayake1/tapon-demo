@@ -4,8 +4,6 @@ import 'package:tap_on/Home%20page.dart';
 import 'package:tap_on/User_Home/LaunchPage.dart';
 import 'package:tap_on/constants.dart';
 
-//
-
 void main() async {
   await dotenv.load(fileName: ".env");
   runApp(const InitialScreen());
@@ -21,11 +19,19 @@ class InitialScreen extends StatefulWidget {
 class _InitialScreenState extends State<InitialScreen> {
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      //home: LaunchPage(),
-      home: HomePage(),
+    return MaterialApp(
       title: appName,
       debugShowCheckedModeBanner: false,
+      home: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: 430, // 📱 Mobile device width
+          ),
+          child: const HomePage(), 
+          // If you want LaunchPage instead:
+          // child: const LaunchPage(),
+        ),
+      ),
     );
   }
 }
